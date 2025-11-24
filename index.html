@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Mahendra Music</title>
+
+  <!-- Favicons / logo (copy your logo to logo.png in the project folder) -->
+  <link rel="icon" type="image/png" sizes="32x32" href="logo.png">
+  <link rel="manifest" href="manifest.json">
+
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <img id="logoImg" src="logo.png" alt="logo">
+        <h1>Mahendra</h1>
+      </div>
+
+      <nav class="menu">
+        <button id="homeBtn" class="menu-btn active"><i class="fa fa-home"></i> Home</button>
+        <button id="searchBtn" class="menu-btn"><i class="fa fa-search"></i> Search</button>
+        <button id="libraryBtn" class="menu-btn"><i class="fa fa-book"></i> Library</button>
+      </nav>
+
+      <div class="playlist-section">
+        <button id="createPlaylistBtn" class="action-btn"><i class="fa fa-plus"></i> Create Playlist</button>
+        <button id="likedBtn" class="action-btn"><i class="fa fa-heart"></i> Liked Songs</button>
+        <div id="userPlaylists" class="playlists"></div>
+      </div>
+
+      <div class="footer-note">
+        <small>Offline-ready (PWA)</small>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="search-row">
+          <input id="searchInput" placeholder="Search songs or artists..." />
+          <button id="searchGo" class="btn">Search</button>
+        </div>
+      </header>
+
+      <section id="homePage" class="page active">
+        <h2>Trending</h2>
+        <div id="playlistGrid" class="grid"></div>
+      </section>
+
+      <section id="searchPage" class="page">
+        <h2>Search Results</h2>
+        <div id="searchResults" class="list"></div>
+      </section>
+
+      <section id="libraryPage" class="page">
+        <h2>Your Library / Playlist</h2>
+        <div id="libraryContent" class="list"></div>
+      </section>
+    </main>
+
+    <footer class="player-bar">
+      <div class="song-info">
+        <img id="cover" src="cover1.jpg" alt="cover">
+        <div class="meta">
+          <div id="title">Song Title</div>
+          <div id="artist">Artist</div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button id="shuffleBtn" title="Shuffle"><i class="fa fa-random"></i></button>
+        <button id="prev"><i class="fa fa-step-backward"></i></button>
+        <button id="play" class="play-btn"><i class="fa fa-play-circle"></i></button>
+        <button id="next"><i class="fa fa-step-forward"></i></button>
+        <button id="repeatBtn" title="Repeat"><i class="fa fa-repeat"></i></button>
+      </div>
+
+      <div class="progress-area">
+        <span id="current">0:00</span>
+        <input id="progress" type="range" min="0" max="100" value="0">
+        <span id="duration">0:00</span>
+      </div>
+
+      <div class="right-controls">
+        <div class="volume">
+          <i class="fa fa-volume-up"></i>
+          <input id="volume" type="range" min="0" max="1" step="0.01" value="0.8">
+        </div>
+        <div class="canvas-wrap"><canvas id="waveform"></canvas></div>
+      </div>
+    </footer>
+
+    <!-- Hidden audio element -->
+    <audio id="audio" crossorigin="anonymous"></audio>
+  </div>
+
+  <!-- Scripts -->
+  <script src="script.js"></script>
+</body>
+</html>
